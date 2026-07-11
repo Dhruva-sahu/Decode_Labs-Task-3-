@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Generation Studio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🎨 AI Image Generation Studio</h1>
+
+        <p class="subtitle">
+            Transform your imagination into stunning AI-generated artwork.
+        </p>
+
+        <div class="card">
+
+            <label>Enter your Prompt</label>
+
+            <textarea
+                id="prompt"
+                placeholder="Example: A futuristic cyberpunk city during sunset with flying cars..."
+            ></textarea>
+
+            <label>Resolution</label>
+            <label>Select AI Model</label>
+
+<select id="model">
+    <option value="flux">🎨 FLUX Pro (High Quality)</option>
+    <option value="turbo">⚡ Turbo (Fast Generation)</option>
+</select>
+
+            <select id="resolution">
+                <option value="512x512">512 × 512</option>
+                <option value="768x768">768 × 768</option>
+                <option value="1024x1024" selected>1024 × 1024</option>
+            </select>
+
+            <button id="generateBtn">
+                Generate Image
+            </button>
+            <button id="clearBtn">
+    Clear
+</button>
+
+        </div>
+
+        <div id="loading" class="hidden">
+
+            <div class="spinner"></div>
+
+            <p>Generating image...</p>
+
+        </div>
+
+       <div id="result" class="hidden">
+
+    <h2>Your Generated Image</h2>
+
+    <h3>Prompt Used</h3>
+
+    <p id="promptText"></p>
+
+    <img
+        id="generatedImage"
+        src=""
+        alt="Generated Image"
+    >
+
+            <br>
+
+            <a
+                id="downloadBtn"
+                download="generated-image.png"
+            >
+                Download Image
+            </a>
+
+        </div>
+
+        <div id="error" class="hidden">
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
